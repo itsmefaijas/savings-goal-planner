@@ -1,0 +1,1 @@
+{ "name": "savings-goal-planner", "version": "1.0.0", "private": true, "description": "Offline savings goal planner with monthly targets and finish dates", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
