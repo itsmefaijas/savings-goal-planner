@@ -46,5 +46,42 @@
     }
     return out;
   }
-  return { monthsBetween: monthsBetween, addMonths: addMonths, requiredMonthly: requiredMonthly, monthsToReach: monthsToReach, plan: plan };
+
+  function round(v, d) { var f = Math.pow(10, d == null ? 3 : d); return Math.round(v * f) / f; }
+  /** Split one monthly budget across goals: nearest target date first gets what it needs, the rest is shared evenly among unfinished goals. */
+  function split(goals, budget, today, decimals) {
+    var left = Number(budget) || 0, out = {};
+    var open = goals.filter(function (g) { return (Number(g.target) || 0) > (Number(g.saved) || 0); });
+    open.forEach(function (g) { out[g.id] = 0; });
+    open.slice().filter(function (g) { return g.deadline; }).sort(function (a, b) { return a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0; })
+      .forEach(function (g) { var need = plan(g, today).needMonthly || 0, give = Math.min(need, left); out[g.id] += give; left -= give; });
+    if (left > 0 && open.length) { var each = left / open.length; open.forEach(function (g) { out[g.id] += each; }); left = 0; }
+    Object.keys(out).forEach(function (k) { out[k] = round(out[k], decimals); });
+    var need = open.reduce(function (t, g) { return t + (plan(g, today).needMonthly || 0); }, 0);
+    return { amounts: out, shortfall: round(Math.max(0, need - (Number(budget) || 0)), decimals) };
+  }
+  /** How many months sooner the goal is reached with an extra amount each month. */
+  function whatIf(goal, extra, today) {
+    var t = Number(goal.target) || 0, s = Number(goal.saved) || 0, m = Number(goal.monthly) || 0, r = Number(goal.rate) || 0;
+    var now = monthsToReach(t, s, m, r), more = monthsToReach(t, s, m + (Number(extra) || 0), r);
+    return { months: more, finishDate: isFinite(more) ? addMonths(today, more) : null, sooner: isFinite(now) && isFinite(more) ? now - more : null };
+  }
+  /** Highest milestone reached: 0, 25, 50, 75 or 100. */
+  function milestone(progress) { return [100, 75, 50, 25].filter(function (x) { return progress >= x; })[0] || 0; }
+  /** Add a deposit (or a withdrawal with a negative amount) to a goal's history and balance. */
+  function deposit(goal, amount, date) {
+    var a = Number(amount) || 0; if (!a) return goal;
+    goal.history = (goal.history || []).concat([{ date: date, amount: a }]);
+    goal.saved = round(Math.max(0, (Number(goal.saved) || 0) + a), 3);
+    return goal;
+  }
+  /** Average saved per month over the history, from the first deposit to today. */
+  function pace(goal, today) {
+    var h = (goal.history || []).filter(function (x) { return x.date; });
+    if (!h.length) return null;
+    var first = h.map(function (x) { return x.date; }).sort()[0], months = Math.max(1, monthsBetween(first, today));
+    return round(h.reduce(function (t, x) { return t + x.amount; }, 0) / months, 3);
+  }
+
+  return { split: split, whatIf: whatIf, milestone: milestone, deposit: deposit, pace: pace, monthsBetween: monthsBetween, addMonths: addMonths, requiredMonthly: requiredMonthly, monthsToReach: monthsToReach, plan: plan };
 });

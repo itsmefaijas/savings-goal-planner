@@ -34,6 +34,19 @@
   <p class="note" id="summary"></p>
   <div id="goals"></div>
 </section>
+<section class="card">
+  <h2>Split my monthly budget</h2>
+  <p class="note">Type what you can save each month. Goals with the nearest target date get what they need first, and anything left over is shared evenly.</p>
+  <div class="row"><label class="field">Monthly budget<input id="budget" type="number" min="0" step="any"></label></div>
+  <p id="splitStatus"></p>
+  <table><tbody id="splitTable"></tbody></table>
+  <div class="row"><button type="button" id="useSplit">Use these as planned monthly amounts</button></div>
+</section>
+<section class="card">
+  <h2>Backup</h2>
+  <div class="row"><button type="button" id="exportJson">Download backup</button><label class="field">Restore backup<input id="importJson" type="file" accept="application/json,.json"></label><button type="button" id="exportCsv">Download savings history (CSV)</button></div>
+  <p class="note" id="backupMsg"></p>
+</section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/savings-goal-planner">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="goals.js"></script><script src="app.js"></script>

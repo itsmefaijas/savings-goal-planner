@@ -97,3 +97,9 @@ footer a{color:var(--blue);font-weight:600}
 .goal h3{margin:.1rem 0 .4rem}
 .bar{height:.8rem;border-radius:.4rem;background:rgba(127,127,127,.2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1E9FE6,#74D3F4)}
 .ok{color:#2e8b57;font-weight:600}.late{color:#c0392b;font-weight:600}
+
+/* v3 features */
+.goal .badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; background: var(--grad); color: #fff; font-size: .8rem; margin: .25rem 0; }
+.goal input.extra { width: 7rem; display: inline-block; }
+.goal .history { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+.goal details { margin: .4rem 0; }

@@ -10,7 +10,12 @@ Plan your savings goals: how much to put aside each month to hit a date, when yo
 - Monthly amount needed to meet the date, with optional yearly return compounded monthly
 - Months to reach the goal and the finish month at your planned pace, with an on-track check
 - Total monthly saving needed across all goals
-- Quick "add saving" button, edit and delete
+- Add saving or take money out, with a history for each goal and your real monthly pace
+- Milestone badges at 25%, 50% and 75%
+- "What if I save more?" shows how many months sooner you finish
+- Split one monthly budget across goals, nearest target date first, and see any shortfall
+- Backup and restore (JSON) and savings history CSV
+- Edit and delete
 - OMR, AED, SAR, QAR, BHD, KWD, INR, USD
 
 ## Use it in code
