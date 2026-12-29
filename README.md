@@ -16,7 +16,7 @@ Plan your savings goals: how much to put aside each month to hit a date, when yo
 - Split one monthly budget across goals, nearest target date first, and see any shortfall
 - Backup and restore (JSON) and savings history CSV
 - Edit and delete
-- OMR, AED, SAR, QAR, BHD, KWD, INR, USD
+- RO (Omani rial), AED, SAR, QAR, BHD, KWD, USD
 
 ## Use it in code
 

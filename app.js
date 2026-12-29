@@ -3,11 +3,12 @@
   var G = window.Goals, $ = function (id) { return document.getElementById(id); }, KEY = 'savings-goals-v1';
   var st = { goals: [], cur: 'OMR' }, editing = null;
   try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.goals)) st = s; } catch (e) {}
+  if (st.cur === 'INR') st.cur = 'AED'; // the rupee is no longer offered: amounts stay, the label becomes AED
   $('cur').value = st.cur || 'OMR';
   var fields = ['name', 'target', 'saved', 'deadline', 'monthly', 'rate'];
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function dec() { return ['OMR', 'BHD', 'KWD'].indexOf(st.cur) >= 0 ? 3 : 2; }
-  function money(v) { return st.cur + ' ' + Number(v).toLocaleString('en-US', { minimumFractionDigits: dec(), maximumFractionDigits: dec() }); }
+  function money(v) { return (st.cur === 'OMR' ? 'RO' : st.cur) + ' ' + Number(v).toLocaleString('en-US', { minimumFractionDigits: dec(), maximumFractionDigits: dec() }); }
   function dateText(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -79,7 +80,7 @@
     f.text().then(function (txt) {
       var d = JSON.parse(txt); if (!d || !Array.isArray(d.goals)) throw new Error('bad');
       st = { cur: typeof d.cur === 'string' ? d.cur : 'OMR', budget: d.budget || '', goals: d.goals.filter(function (g) { return g && g.name && g.id; }) };
-      $('cur').value = st.cur; $('budget').value = st.budget; save(); render(); $('backupMsg').textContent = 'Restored ' + st.goals.length + ' goal(s).';
+      if (st.cur === 'INR') st.cur = 'AED'; $('cur').value = st.cur; $('budget').value = st.budget; save(); render(); $('backupMsg').textContent = 'Restored ' + st.goals.length + ' goal(s).';
     }).catch(function () { $('backupMsg').textContent = 'That file is not a savings goals backup.'; });
   });
   if (st.budget) $('budget').value = st.budget;
