@@ -32,4 +32,4 @@ Open `index.html`. Tests: `node --test` (Node 18+).
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
